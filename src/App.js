@@ -13,13 +13,7 @@ function App() {
     setSearch(query);
   };
 
-const searchCharacter = async () => {
-  const result = await axios(
-    `https://rickandmortyapi.com/api/character/?name=${query}`,
-  );
 
-  setData(result.data);
-};
 
 
 useEffect(() => {
