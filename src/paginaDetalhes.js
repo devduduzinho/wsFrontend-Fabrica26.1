@@ -1,7 +1,6 @@
-import { useParams, Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import './PaginaDetalhes.css'; 
+import './paginaDetalhes.css'; 
 
 export default function PaginaDetalhes() {
   const { id } = useParams(); // pega o id da URL
