@@ -1,23 +1,83 @@
-import logo from './logo.svg';
+import { useEffect, useState } from 'react';
+import axios from 'axios';
 import './App.css';
 
+
 function App() {
+  const [data, setData] = useState({ results: [] });
+  const [query, setQuery] = useState('');
+  const [search, setSearch] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSearch(query);
+  };
+
+const searchCharacter = async () => {
+  const result = await axios(
+    `https://rickandmortyapi.com/api/character/?name=${query}`,
+  );
+
+  setData(result.data);
+};
+
+useEffect(() => {
+searchCharacter();
+}, [search]
+);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app">
+      <header>
+        <h1 className='title'>
+          Rick and Morty
+        </h1>
+        
+  </header>
+
+      <form onSubmit={handleSubmit}>
+        <input className='Search'
+          type="text"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Buscar personagem"
+        />
+        <button type="submit">Buscar</button>
+      </form>
+    
+      <div className="results">
+        <ul>
+          {data.results.map((item) => (
+            <li key={item.id}>
+              <img alt={item.name} src={item.image} />
+              <h1 className='name'>{item.name}</h1>
+              <p className='status'>Status: {item.status}</p>
+              <p className='species'>Sua Espécie: {item.species}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+<footer className="footer">
+  <h1>Desenvolvido por Eduardo Costa</h1>
+
+  <div className="links">
+    <a href="https://github.com/devduduzinho" target="_blank" rel="noreferrer">
+      GitHub
+    </a>
+
+    <a href="https://www.linkedin.com/in/eduardo-cost4/" target="_blank" rel="noreferrer">
+      LinkedIn
+    </a>
+
+    <a href="https://www.instagram.com/eduardo_cost4/" target="_blank" rel="noreferrer">
+      Instagram
+    </a>
+  </div>
+
+  <p>© 2026 Rick and Morty Fan Page</p>
+</footer>
+
     </div>
   );
 }
