@@ -21,10 +21,22 @@ const searchCharacter = async () => {
   setData(result.data);
 };
 
+
 useEffect(() => {
-searchCharacter();
-}, [search]
-);
+    const fetchCharacter = async () => {
+      try {
+        const result = await axios(
+          `https://rickandmortyapi.com/api/character/?name=${search}`
+        );
+        setData(result.data);
+      } catch (error) {
+        setData({ results: [] });
+        console.error("Error fetching data:", error);
+      }
+    };
+
+    fetchCharacter();
+  }, [search]); 
 
   return (
     <div className="app">
